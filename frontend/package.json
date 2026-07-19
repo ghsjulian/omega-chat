@@ -1,0 +1,41 @@
+{
+  "name": "omega-chat",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "homepage": "",
+  "developer": "Ghs Julian",
+  "dev_email": "ghsjulian@gmail.com",
+  "portfolio": "https://ghsresume.netlify.app",
+  "github": "https://github.com/Ghsjulian",
+  "facebook": "https://web.facebook.con/ghs.julian.85",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "axios": "^1.7.3",
+    "dotenv": "^17.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.2.1",
+    "react-router-dom": "^7.18.1",
+    "simple-peer": "^9.11.1",
+    "socket.io-client": "^4.8.3",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.3",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "eslint-plugin-react-refresh": "^0.4.7",
+    "tailwindcss": "^3.4.9",
+    "vite": "^7.3.6"
+  }
+}

@@ -1,0 +1,316 @@
+/* ===========================================================================
+   🌌 OMEGA CHAT APPLICATION - PRODUCTION AUTH DESIGN PLATFORM
+   =========================================================================== */
+
+:root {
+	--bg-dark: #0a0f1d;
+	--bg-input: #060a14;
+	--accent-cyan: #00e5ff;
+	--accent-cyan-dim: rgba(0, 229, 255, 0.2);
+	--text-main: #ffffff;
+	--text-muted: #707e94;
+
+	/* Validation State Matrix */
+	--state-success: #34c759;
+	--state-success-bg: rgba(52, 199, 89, 0.1);
+	--state-error: #ff3b30;
+	--state-error-bg: rgba(255, 59, 48, 0.1);
+}
+
+/* Structural Layout Frame */
+.full-page {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background-color: var(--bg-dark);
+	padding: 20px 15px;
+}
+
+.login-container {
+	width: 100%;
+	max-width: 420px;
+	background: #0d1527;
+	border: 1px solid rgba(0, 229, 255, 0.15);
+	border-radius: 16px;
+	padding: 40px 20px;
+	box-shadow:
+		0 15px 35px rgba(0, 0, 0, 0.4),
+		0 0 25px rgba(0, 229, 255, 0.03);
+	animation: cardEntrance 1s ease-out;
+}
+
+/* Brand Header Area */
+.brand-header {
+	text-align: center;
+	margin-bottom: 35px;
+}
+
+.brand-header h1 {
+	font-size: 2.2rem;
+	font-weight: 800;
+	color: var(--text-main);
+	letter-spacing: 1px;
+	margin-bottom: 6px;
+	background: linear-gradient(135deg, #fff 0%, var(--accent-cyan) 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: cardEntrance 1.3s ease-out;
+}
+
+.brand-header p {
+	color: var(--text-muted);
+	font-size: 0.95rem;
+	animation: cardEntrance 1.4s ease-out;
+}
+
+/* Global Top Banner Alert System */
+.error-msg {
+	background: var(--state-error-bg);
+	border: 1px solid var(--state-error);
+	color: var(--state-error);
+	padding: 12px;
+	border-radius: 8px;
+	font-size: 0.88rem;
+	font-weight: 500;
+	text-align: center;
+	animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.success-msg {
+	background: var(--state-success-bg);
+	border: 1px solid var(--state-success);
+	color: var(--state-success);
+	padding: 12px;
+	border-radius: 8px;
+	font-size: 0.88rem;
+	font-weight: 500;
+	text-align: center;
+	animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Input Fields Container */
+.input-group {
+	position: relative;
+	margin-bottom: 26px;
+	display: flex;
+	flex-direction: column;
+	animation: cardEntrance 1.5s ease-out;
+}
+
+/* Floating Label Input Fields */
+.input-group input {
+	width: 100%;
+	padding: 14px 16px;
+	font-size: 1rem;
+	background-color: var(--bg-input);
+	border: 1px solid rgba(112, 126, 148, 0.3);
+	border-radius: 8px;
+	color: var(--text-main);
+	outline: none;
+	transition: all 0.2s ease-in-out;
+}
+
+.input-group input:focus {
+	border-color: var(--accent-cyan);
+	box-shadow: 0 0 0 3px var(--accent-cyan-dim);
+}
+
+/* Floating Labels Positioning Rule */
+.input-group label {
+	position: absolute;
+	left: 16px;
+	top: 14px;
+	color: var(--text-muted);
+	font-size: 1rem;
+	pointer-events: none;
+	transition: all 0.2s ease-in-out;
+	background-color: transparent;
+}
+
+/* Float label upwards when text enters or focused */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+	top: -10px;
+	left: 12px;
+	font-size: 0.78rem;
+	padding: 2px 6px;
+	background-color: #0d1527;
+	color: var(--accent-cyan);
+	font-weight: 600;
+}
+
+/* Password Visibility Toggles */
+.toggle-password-btn {
+	position: absolute;
+	right: 14px;
+	top: 14px;
+	background: transparent !important;
+	border: none !important;
+	font-size: 1.1rem;
+	cursor: pointer;
+	z-index: 5;
+	user-select: none;
+	opacity: 0.6;
+	transition: opacity 0.2s;
+}
+
+.toggle-password-btn:hover {
+	opacity: 1;
+}
+
+/* ==========================================
+   ⚡ LIVE TYPING DETECTOR COMPONENT MATRIX
+   ========================================== */
+
+/* ❌ ERROR State Style Override Rules */
+.input-group.error input {
+	border-color: var(--state-error) !important;
+	box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.15) !important;
+}
+
+.input-group.error input:focus ~ label,
+.input-group.error input:not(:placeholder-shown) ~ label {
+	color: var(--state-error) !important;
+}
+
+/* ✅ SUCCESS State Style Override Rules */
+.input-group.success input {
+	border-color: var(--state-success) !important;
+	box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.15) !important;
+}
+
+.input-group.success input:focus ~ label,
+.input-group.success input:not(:placeholder-shown) ~ label {
+	color: var(--state-success) !important;
+}
+
+/* Dynamic Live Feedback Text Block */
+.live-feedback {
+	font-size: 0.78rem;
+	margin-top: 6px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	letter-spacing: 0.3px;
+	animation: fadeIn 0.25s ease-out;
+}
+
+.input-group.error .live-feedback {
+	color: var(--state-error);
+}
+
+.input-group.success .live-feedback {
+	color: var(--state-success);
+}
+
+/* ==========================================
+   🕹️ INTERACTIVE WORKFLOW LAYOUT SYSTEM
+   ========================================== */
+
+/* Core Action Trigger Submit Button */
+.submit-btn {
+	width: 100%;
+	padding: 14px;
+	background: var(--accent-cyan);
+	color: var(--bg-dark);
+	border: none;
+	border-radius: 8px;
+	font-size: 1rem;
+	font-weight: 700;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	box-shadow: 0 4px 12px rgba(0, 229, 255, 0.2);
+}
+
+.submit-btn:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35);
+	filter: brightness(1.05);
+}
+
+.submit-btn:active:not(:disabled) {
+	transform: translateY(1px);
+}
+
+.submit-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+/* Loading Spinner Matrix Ring */
+.spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--bg-dark);
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: spin 0.6s linear infinite;
+}
+
+/* Extra Platform Redirection Controls */
+.extra-actions {
+	width: 100%;
+	margin-top: 24px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.extra-actions a {
+	color: var(--accent-cyan);
+	text-decoration: none;
+	font-size: 0.88rem;
+	font-weight: 500;
+	transition: opacity 0.2s;
+}
+
+.extra-actions a:hover {
+	text-decoration: underline;
+	opacity: 0.9;
+}
+
+/* Keyframe Performance Vectors */
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes slideDown {
+	from {
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes cardEntrance {
+	from {
+		opacity: 0;
+		transform: translateY(30px) scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}

@@ -1,0 +1,360 @@
+:root {
+	--bg-color: #0a0f1d;
+	--accent-color: #00e5ff;
+	--accent-dim: rgba(0, 229, 255, 0.15);
+	--accent-glow: rgba(0, 229, 255, 0.4);
+	--transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family:
+		"Segoe UI",
+		-apple-system,
+		BlinkMacSystemFont,
+		Roboto,
+		sans-serif;
+}
+body {
+	padding: 0;
+	margin: 0;
+	background-color: var(--bg-color);
+}
+.full-page {
+	background-color: var(--bg-color);
+	color: var(--accent-color);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+	padding: 20px 10px;
+}
+
+/* Subtle background grid pattern using only our base accent */
+.full-page::before {
+	content: "";
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background-image:
+		linear-gradient(var(--accent-dim) 1px, transparent 1px),
+		linear-gradient(90deg, var(--accent-dim) 1px, transparent 1px);
+	background-size: 40px 40px;
+	opacity: 0.2;
+	z-index: -1;
+}
+
+:root {
+	--bg-color: #0a0f1d;
+	--accent-color: #00e5ff;
+	--accent-dim: rgba(0, 229, 255, 0.12);
+	--accent-glow: rgba(0, 229, 255, 0.4);
+	--feed-card-bg: rgba(14, 22, 43, 0.75);
+	--transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family:
+		"Segoe UI",
+		-apple-system,
+		BlinkMacSystemFont,
+		sans-serif;
+}
+
+body {
+	background-color: var(--bg-color);
+	color: var(--accent-color);
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Subtle futuristic background lines */
+body::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-image: linear-gradient(var(--accent-dim) 1px, transparent 1px);
+	background-size: 100% 80px;
+	opacity: 0.1;
+	z-index: -2;
+	pointer-events: none;
+}
+
+/* ==========================================
+       NAVBAR ARCHITECTURE
+       ========================================== */
+.navbar {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 14px 24px;
+	background: rgba(10, 15, 29, 0.95);
+	border-bottom: 1.5px solid var(--accent-color);
+	backdrop-filter: blur(12px);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.nav-brand {
+	font-size: 1.4rem;
+	font-weight: 800;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.links {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.8rem;
+}
+.links li {
+	list-style: none;
+	width: 36px;
+	height: 36px;
+	border: 1.5px solid var(--accent-color);
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-weight: bold;
+	cursor: pointer;
+}
+.nav-profile {
+	width: 36px;
+	height: 36px;
+	border: 1.5px solid var(--accent-color);
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+/* ==========================================
+       THREE-COLUMN MAIN LAYOUT Framework
+       ========================================== */
+.layout-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	max-width: 1200px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 30px 10px;
+}
+
+.metric-number {
+	font-size: 2rem;
+	font-weight: 800;
+	text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* ==========================================
+       CENTRAL SOCIAL TIMELINE FEED (Stacked Columns)
+       ========================================== */
+.feed-column {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.feed-card {
+	width: 100%;
+	background: var(--feed-card-bg);
+	border: 1px solid var(--accent-dim);
+	border-radius: 12px;
+	padding: 20px 5px;
+	backdrop-filter: blur(8px);
+	transition: var(--transition-smooth);
+}
+
+.feed-card:hover {
+	border-color: var(--accent-color);
+	box-shadow: 0 0 15px rgba(0, 229, 255, 0.08);
+}
+
+/* Main post horizontal header layout structure */
+.feed-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: .5rem;
+}
+
+.user-meta-block {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.avatar-frame {
+	position: relative;
+	width: 70px;
+	height: 70px;
+	flex-shrink: 0;
+}
+
+.avatar-img {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 2px solid var(--accent-color);
+	background: var(--bg-color);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-weight: 700;
+	font-size: 1.1rem;
+}
+
+/* Live Active Pulse Badge Layout */
+.pulse-badge {
+	position: absolute;
+	bottom: 4px;
+	right: 4px;
+	width: 16px;
+	height: 16px;
+	background: var(--accent-color);
+	border-radius: 50%;
+	border: 2px solid var(--bg-color);
+}
+
+.pulse-badge::after {
+	content: "";
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background: inherit;
+	animation: pulse 2s infinite ease-in-out;
+	top: 0;
+	left: 0;
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(2.5);
+		opacity: 0;
+	}
+}
+.info-holder {
+	margin-top: 10px;
+}
+.info-holder h3 {
+	font-size: 1.1rem;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	margin-bottom: 5px;
+}
+
+.status-row {
+	display: flex;
+	flex-direction: column;
+	align-items: left;
+	justify-content: left;
+	font-size: 0.85rem;
+	margin-bottom: 0.5rem;
+}
+
+.status-indicator {
+	opacity: 0.9;
+	font-weight: 600;
+}
+
+.chat-state {
+	width: 100%;
+	text-align: left;
+	justify-content: left;
+	opacity: 0.5;
+	margin: 0.5rem 0;
+	border-left: 1px solid var(--accent-dim);
+}
+
+.state-busy {
+	color: var(--accent-color);
+	font-weight: 600;
+	opacity: 0.85;
+}
+
+/* Facebook-style timeline action button orientation */
+.feed-action-block {
+	padding-left: 10px;
+}
+
+.connect-btn {
+	padding: 10px 20px;
+	background: transparent;
+	border: 1.5px solid var(--accent-color);
+	color: var(--accent-color);
+	border-radius: 6px;
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	cursor: pointer;
+	transition: var(--transition-smooth);
+	white-space: nowrap;
+}
+
+.connect-btn:hover {
+	background: var(--accent-color);
+	color: var(--bg-color);
+	box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* ==========================================
+       RESPONSIVE STATE LOGIC (Mobile Adaptability)
+       ========================================== */
+@media (max-width: 1020px) {
+	.layout-container {
+		width: 80%;
+		max-width: 800px;
+	}
+}
+
+@media (max-width: 768px) {
+	.navbar {
+		padding: 12px 16px;
+	}
+	.layout-container {
+		width: 100%;
+		max-width: 100%;
+	}
+	.feed-card {
+		width: 95%;
+		margin: 0.5rem auto;
+	}
+	.feed-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+	.feed-action-block {
+		width: 100%;
+		padding-left: 0;
+	}
+	.connect-btn {
+		width: 100%;
+		text-align: center;
+	}
+}
