@@ -1,6 +1,8 @@
 const userModel = require("../models/user.model");
 const { compareHashed } = require("../functions/password-hashing");
 const { createJWT, setCookie } = require("../functions/jwt-token-generator");
+const generateStreamToken = require("../libs/get-stream-token")
+
 
 const loginController = async (req, res) => {
 	try {
@@ -38,10 +40,14 @@ const loginController = async (req, res) => {
 		delete userResponse.role;
 		delete userResponse.email;
 
+		const streamToken = generateStreamToken(user._id);
+
 		return res.status(200).json({
 			success: true,
 			error: false,
 			user: userResponse,
+			appToken: token,
+			streamToken,
 			message: "Logged in successfully"
 		});
 	} catch (error) {

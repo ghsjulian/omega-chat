@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import useSocket from "../store/ueSocket";
-import "../styles/calls.styles.css";
+//import "../styles/calls.styles.css";
 
 const VideoCallFeed = () => {
 	const { socket, connectSocket, callState, endCall } = useSocket();

@@ -1,6 +1,8 @@
 const userModel = require("../models/user.model");
 const { createHash } = require("../functions/password-hashing");
 const { createJWT, setCookie } = require("../functions/jwt-token-generator");
+const syncUserWithStream = require("../libs/stream-user")
+
 
 const signupController = async (req, res) => {
 	try {
@@ -13,7 +15,6 @@ const signupController = async (req, res) => {
 		});
 		if (existUser) throw new Error("User Already Registered");
 		const hash = await createHash(password.trim());
-
 		const newUser = new userModel({
 			name: name.trim(),
 			email: email.trim(),
@@ -24,6 +25,14 @@ const signupController = async (req, res) => {
 			location: "",
 			followers: []
 		});
+		const URLSafeName = encodeURIComponent(newUser.name);
+		const userAvatar = `https://getstream.io/random_png/?id=${newUser._id}&name=${URLSafeName}`
+		newUser.avatar = userAvatar
+		await syncUserWithStream({
+		    id : newUser?._id,
+		    name : newUser?.name,
+		    image : userAvatar
+		})
 		await newUser.save();
 		const user = await userModel
 			.findOne({ email })
@@ -31,7 +40,8 @@ const signupController = async (req, res) => {
 		const token = await createJWT({
 			_id: newUser._id,
 			name: name.trim(),
-			email: email.trim()
+			email: email.trim(),
+			avatar : userAvatar
 		});
 		/*
 		res.cookie("allbizz", token, {

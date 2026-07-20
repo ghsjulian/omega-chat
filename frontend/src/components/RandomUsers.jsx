@@ -1,4 +1,5 @@
 import React from "react";
+import {NavLink} from "react-router-dom"
 
 const RandomUsers = () => {
 	return (
@@ -27,9 +28,12 @@ const RandomUsers = () => {
 							</div>
 						</div>
 						<div className="feed-action-block">
-							<button className="connect-btn">
+							<NavLink
+								to="/chats/6a5e081a75b3166778361843"
+								className="connect-btn"
+							>
 								View Profile
-							</button>
+							</NavLink>
 						</div>
 					</div>
 				</article>

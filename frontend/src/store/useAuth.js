@@ -39,10 +39,12 @@ const useAuth = create((set, get) => ({
 				return;
 			}
 			localStorage.setItem("omega-chat", JSON.stringify(res?.data?.user));
+			localStorage.setItem("omega-stream-token", res?.data?.streamToken);
+			localStorage.setItem("omega-app-token", res?.data?.appToken);
 			showMessage(res?.data?.message, "success");
 			setTimeout(() => {
 				set({ user: res?.data?.user, isAuthenticated: true });
-				ueSocket.getState().connectSocket(user?._id,user.name)
+				// ueSocket.getState().connectSocket(user?._id,user.name)
 				navigate("/");
 			}, 2200);
 		} catch (error) {
